@@ -87,11 +87,13 @@ class ConfigurationHandler {
             showWorkspaceName: config.get('privacy.showWorkspaceName', true),
             showGitBranch: config.get('privacy.showGitBranch', false),
             showDebugStatus: config.get('privacy.showDebugStatus', true),
+            showRepositoryButton: config.get('privacy.showRepositoryButton', false),
             blacklistedWorkspaces: config.get('privacy.blacklistedWorkspaces', [])
         };
         this._appearanceSettings = {
             largeImageStyle: config.get('appearance.largeImageStyle', 'fileIcon'),
             showElapsedTime: config.get('appearance.showElapsedTime', true),
+            showDisCodeButton: config.get('appearance.showDisCodeButton', true),
             activityType: config.get('appearance.activityType', 'playing'),
             appLogo: config.get('appearance.appLogo', 'auto')
         };
@@ -166,6 +168,9 @@ class ConfigurationHandler {
         if (settings['appearance.showElapsedTime'] !== undefined) {
             this._appearanceSettings.showElapsedTime = Boolean(settings['appearance.showElapsedTime']);
         }
+        if (settings['appearance.showDisCodeButton'] !== undefined) {
+            this._appearanceSettings.showDisCodeButton = Boolean(settings['appearance.showDisCodeButton']);
+        }
         if (settings['appearance.activityType'] !== undefined) {
             this._appearanceSettings.activityType = settings['appearance.activityType'];
         }
@@ -227,6 +232,9 @@ class ConfigurationHandler {
         if (settings['privacy.showDebugStatus'] !== undefined) {
             this._privacySettings.showDebugStatus = Boolean(settings['privacy.showDebugStatus']);
         }
+        if (settings['privacy.showRepositoryButton'] !== undefined) {
+            this._privacySettings.showRepositoryButton = Boolean(settings['privacy.showRepositoryButton']);
+        }
         this.onDidChangeSettingsEmitter.fire();
     }
     async persistSettings(settings, target = vscode.ConfigurationTarget.Global) {
@@ -256,6 +264,7 @@ class ConfigurationHandler {
             clientId: this._clientId,
             'appearance.largeImageStyle': this._appearanceSettings.largeImageStyle,
             'appearance.showElapsedTime': this._appearanceSettings.showElapsedTime,
+            'appearance.showDisCodeButton': this._appearanceSettings.showDisCodeButton,
             'appearance.activityType': this._appearanceSettings.activityType,
             'appearance.appLogo': this._appearanceSettings.appLogo,
             'timer.mode': this._timerSettings.mode,
@@ -271,7 +280,8 @@ class ConfigurationHandler {
             'privacy.showFileName': this._privacySettings.showFileName,
             'privacy.showWorkspaceName': this._privacySettings.showWorkspaceName,
             'privacy.showGitBranch': this._privacySettings.showGitBranch,
-            'privacy.showDebugStatus': this._privacySettings.showDebugStatus
+            'privacy.showDebugStatus': this._privacySettings.showDebugStatus,
+            'privacy.showRepositoryButton': this._privacySettings.showRepositoryButton
         };
     }
     dispose() {

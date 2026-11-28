@@ -5,12 +5,14 @@ export interface PresencePrivacySettings {
     showWorkspaceName: boolean;
     showGitBranch: boolean;
     showDebugStatus: boolean;
+    showRepositoryButton: boolean;
     blacklistedWorkspaces: string[];
 }
 
 export interface PresenceAppearanceSettings {
     largeImageStyle: 'fileIcon' | 'editorIcon';
     showElapsedTime: boolean;
+    showDisCodeButton: boolean;
     activityType: 'playing' | 'watching' | 'listening' | 'competing';
     appLogo: 'auto' | 'vscode' | 'discode' | 'antigravity' | 'vscodium' | 'cursor' | 'vscode-insiders' | 'none' | string;
 }
@@ -95,12 +97,14 @@ export class ConfigurationHandler implements vscode.Disposable {
             showWorkspaceName: config.get<boolean>('privacy.showWorkspaceName', true),
             showGitBranch: config.get<boolean>('privacy.showGitBranch', false),
             showDebugStatus: config.get<boolean>('privacy.showDebugStatus', true),
+            showRepositoryButton: config.get<boolean>('privacy.showRepositoryButton', false),
             blacklistedWorkspaces: config.get<string[]>('privacy.blacklistedWorkspaces', [])
         };
 
         this._appearanceSettings = {
             largeImageStyle: config.get<'fileIcon' | 'editorIcon'>('appearance.largeImageStyle', 'fileIcon'),
             showElapsedTime: config.get<boolean>('appearance.showElapsedTime', true),
+            showDisCodeButton: config.get<boolean>('appearance.showDisCodeButton', true),
             activityType: config.get<'playing' | 'watching' | 'listening' | 'competing'>('appearance.activityType', 'playing'),
             appLogo: config.get<string>('appearance.appLogo', 'auto')
         };
@@ -190,6 +194,9 @@ export class ConfigurationHandler implements vscode.Disposable {
         if (settings['appearance.showElapsedTime'] !== undefined) {
             this._appearanceSettings.showElapsedTime = Boolean(settings['appearance.showElapsedTime']);
         }
+        if (settings['appearance.showDisCodeButton'] !== undefined) {
+            this._appearanceSettings.showDisCodeButton = Boolean(settings['appearance.showDisCodeButton']);
+        }
         if (settings['appearance.activityType'] !== undefined) {
             this._appearanceSettings.activityType = settings['appearance.activityType'] as 'playing' | 'watching' | 'listening' | 'competing';
         }
@@ -255,6 +262,9 @@ export class ConfigurationHandler implements vscode.Disposable {
         if (settings['privacy.showDebugStatus'] !== undefined) {
             this._privacySettings.showDebugStatus = Boolean(settings['privacy.showDebugStatus']);
         }
+        if (settings['privacy.showRepositoryButton'] !== undefined) {
+            this._privacySettings.showRepositoryButton = Boolean(settings['privacy.showRepositoryButton']);
+        }
 
         this.onDidChangeSettingsEmitter.fire();
     }
@@ -287,6 +297,7 @@ export class ConfigurationHandler implements vscode.Disposable {
             clientId: this._clientId,
             'appearance.largeImageStyle': this._appearanceSettings.largeImageStyle,
             'appearance.showElapsedTime': this._appearanceSettings.showElapsedTime,
+            'appearance.showDisCodeButton': this._appearanceSettings.showDisCodeButton,
             'appearance.activityType': this._appearanceSettings.activityType,
             'appearance.appLogo': this._appearanceSettings.appLogo,
             'timer.mode': this._timerSettings.mode,
@@ -302,7 +313,8 @@ export class ConfigurationHandler implements vscode.Disposable {
             'privacy.showFileName': this._privacySettings.showFileName,
             'privacy.showWorkspaceName': this._privacySettings.showWorkspaceName,
             'privacy.showGitBranch': this._privacySettings.showGitBranch,
-            'privacy.showDebugStatus': this._privacySettings.showDebugStatus
+            'privacy.showDebugStatus': this._privacySettings.showDebugStatus,
+            'privacy.showRepositoryButton': this._privacySettings.showRepositoryButton
         };
     }
 

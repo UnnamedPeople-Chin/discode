@@ -37,6 +37,7 @@ exports.ActivityDetector = exports.KNOWN_CDN_ICONS = exports.APP_LOGOS = void 0;
 const path = __importStar(require("path"));
 const vscode = __importStar(require("vscode"));
 const presets_1 = require("../presets");
+const presenceButtons_1 = require("./presenceButtons");
 const DISCODE_OFFICIAL_ICON = 'https://cdn.discordapp.com/app-icons/1565769356619554887/281d28bf86d74667d7721cc09711f77f.png';
 const VSCORD_CDN_BASE = 'https://cdn.jsdelivr.net/gh/LeonardSSH/vscord@main/assets/icons';
 exports.APP_LOGOS = {
@@ -128,6 +129,8 @@ exports.KNOWN_CDN_ICONS = new Set([
 class ActivityDetector {
     rpcManager;
     configHandler;
+    static sanitizePublicRepoUrl = presenceButtons_1.sanitizePublicRepoUrl;
+    static buildPresenceButtons = presenceButtons_1.buildPresenceButtons;
     disposables = [];
     idleTimer = null;
     isIdle = false;
@@ -257,16 +260,25 @@ class ActivityDetector {
         const startTimestamp = this.resolveStartTimestamp();
         const appNameTemplate = this.configHandler.formatting.appName || 'DisCode';
         const activityType = this.getActivityTypeNumber(this.configHandler.appearance.activityType);
+        const presenceButtons = (0, presenceButtons_1.buildPresenceButtons)({
+            showDisCodeButton: this.configHandler.appearance.showDisCodeButton,
+            showRepositoryButton: this.configHandler.privacy.showRepositoryButton,
+            gitRemoteUrl: this.configHandler.privacy.showRepositoryButton ? this.getGitRemoteUrl() : undefined
+        });
         const dispatch = (payload) => {
-            this.currentPayload = payload;
+            const payloadWithButtons = {
+                ...payload,
+                buttons: presenceButtons
+            };
+            this.currentPayload = payloadWithButtons;
             if (forceSync) {
-                this.rpcManager.forceSendActivity(payload);
+                this.rpcManager.forceSendActivity(payloadWithButtons);
             }
             else {
-                this.rpcManager.updateActivity(payload);
+                this.rpcManager.updateActivity(payloadWithButtons);
             }
             this.onActivityChangeEmitter.fire({
-                payload,
+                payload: payloadWithButtons,
                 previewData: this.getCurrentPreviewData()
             });
         };
@@ -693,6 +705,22 @@ class ActivityDetector {
                 return '';
             const repo = gitApi.getRepository(activeUri);
             return repo?.state?.HEAD?.name || '';
+        }
+        catch {
+            return '';
+        }
+    }
+    getGitRemoteUrl() {
+        try {
+            const gitExtension = vscode.extensions.getExtension('vscode.git')?.exports;
+            const gitApi = gitExtension?.getAPI?.(1);
+            const activeUri = vscode.window.activeTextEditor?.document?.uri
+                ?? vscode.workspace.workspaceFolders?.[0]?.uri;
+            if (!gitApi || !activeUri)
+                return '';
+            const repo = gitApi.getRepository(activeUri);
+            const remote = repo?.state?.remotes?.[0];
+            return remote?.fetchUrl || remote?.pushUrl || '';
         }
         catch {
             return '';

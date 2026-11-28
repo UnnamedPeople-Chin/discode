@@ -1,6 +1,7 @@
 import * as assert from 'assert';
 import { DiscordRpcManager, fitDiscordText } from '../rpc/DiscordRpcManager';
 import { brandOf, findPreset } from '../presets';
+import { buildPresenceButtons, sanitizePublicRepoUrl } from '../activity/presenceButtons';
 
 function formatTemplate(template: string, vars: Record<string, string>): string {
     return template.replace(/\{(\w+)\}/g, (_, key) => vars[key] ?? '').trim();
@@ -225,7 +226,46 @@ function runSelfCheck(): void {
     assert.deepStrictEqual(brandOf('github.com'), { brand: 'github', domain: 'github.com' }, 'Dotted name keeps its domain');
     assert.strictEqual(brandOf('{workspace}'), undefined, 'Template-only names have no brand');
 
-    console.log('[Self-Check] All invariants passed successfully! (43/43 assertions)');
+    // 14. Invariant: Sanitized public Git remotes & Discord presence CTA buttons
+    assert.strictEqual(
+        sanitizePublicRepoUrl('git@github.com:UnnamedPeople-Chin/discode.git'),
+        'https://github.com/UnnamedPeople-Chin/discode',
+        'SSH GitHub remote must normalize to clean HTTPS URL'
+    );
+    assert.strictEqual(
+        sanitizePublicRepoUrl('https://ghp_secretToken@github.com/org/repo.git'),
+        'https://github.com/org/repo',
+        'Embedded PAT credentials must be stripped from repo URL'
+    );
+    assert.strictEqual(
+        sanitizePublicRepoUrl('https://git.internal.corp/secret/project.git'),
+        undefined,
+        'Non-public Git hosts must be rejected'
+    );
+    assert.deepStrictEqual(
+        buildPresenceButtons({ showDisCodeButton: true, showRepositoryButton: false }),
+        [{ label: 'Get DisCode', url: 'https://github.com/UnnamedPeople-Chin/discode' }],
+        'Default config must include Get DisCode button'
+    );
+    assert.deepStrictEqual(
+        buildPresenceButtons({
+            showDisCodeButton: true,
+            showRepositoryButton: true,
+            gitRemoteUrl: 'git@github.com:UnnamedPeople-Chin/AetherCast.git'
+        }),
+        [
+            { label: 'View Repository', url: 'https://github.com/UnnamedPeople-Chin/AetherCast' },
+            { label: 'Get DisCode', url: 'https://github.com/UnnamedPeople-Chin/discode' }
+        ],
+        'Public repo + Get DisCode must produce both Discord buttons'
+    );
+    assert.strictEqual(
+        buildPresenceButtons({ showDisCodeButton: false, showRepositoryButton: false }),
+        undefined,
+        'Disabling both buttons must omit buttons array'
+    );
+
+    console.log('[Self-Check] All invariants passed successfully! (49/49 assertions)');
 }
 
 runSelfCheck();

@@ -93,6 +93,7 @@ class SettingsWebviewPanel {
                         enabled: true,
                         'appearance.largeImageStyle': 'fileIcon',
                         'appearance.showElapsedTime': true,
+                        'appearance.showDisCodeButton': true,
                         'appearance.activityType': 'playing',
                         'appearance.appLogo': 'auto',
                         'timer.mode': 'session',
@@ -106,7 +107,8 @@ class SettingsWebviewPanel {
                         'privacy.showFileName': true,
                         'privacy.showWorkspaceName': true,
                         'privacy.showGitBranch': false,
-                        'privacy.showDebugStatus': true
+                        'privacy.showDebugStatus': true,
+                        'privacy.showRepositoryButton': false
                     });
                     break;
             }

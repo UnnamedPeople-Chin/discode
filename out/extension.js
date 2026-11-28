@@ -1665,8 +1665,8 @@ var require_URL = __commonJS({
     var utils = require_utils();
     var Impl = require_URL_impl();
     var impl = utils.implSymbol;
-    function URL(url) {
-      if (!this || this[impl] || !(this instanceof URL)) {
+    function URL2(url) {
+      if (!this || this[impl] || !(this instanceof URL2)) {
         throw new TypeError("Failed to construct 'URL': Please use the 'new' operator, this DOM object constructor cannot be called as a function.");
       }
       if (arguments.length < 1) {
@@ -1682,7 +1682,7 @@ var require_URL = __commonJS({
       }
       module2.exports.setup(this, args);
     }
-    URL.prototype.toJSON = function toJSON() {
+    URL2.prototype.toJSON = function toJSON() {
       if (!this || !module2.exports.is(this)) {
         throw new TypeError("Illegal invocation");
       }
@@ -1692,7 +1692,7 @@ var require_URL = __commonJS({
       }
       return this[impl].toJSON.apply(this[impl], args);
     };
-    Object.defineProperty(URL.prototype, "href", {
+    Object.defineProperty(URL2.prototype, "href", {
       get() {
         return this[impl].href;
       },
@@ -1703,20 +1703,20 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    URL.prototype.toString = function() {
+    URL2.prototype.toString = function() {
       if (!this || !module2.exports.is(this)) {
         throw new TypeError("Illegal invocation");
       }
       return this.href;
     };
-    Object.defineProperty(URL.prototype, "origin", {
+    Object.defineProperty(URL2.prototype, "origin", {
       get() {
         return this[impl].origin;
       },
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL.prototype, "protocol", {
+    Object.defineProperty(URL2.prototype, "protocol", {
       get() {
         return this[impl].protocol;
       },
@@ -1727,7 +1727,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL.prototype, "username", {
+    Object.defineProperty(URL2.prototype, "username", {
       get() {
         return this[impl].username;
       },
@@ -1738,7 +1738,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL.prototype, "password", {
+    Object.defineProperty(URL2.prototype, "password", {
       get() {
         return this[impl].password;
       },
@@ -1749,7 +1749,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL.prototype, "host", {
+    Object.defineProperty(URL2.prototype, "host", {
       get() {
         return this[impl].host;
       },
@@ -1760,7 +1760,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL.prototype, "hostname", {
+    Object.defineProperty(URL2.prototype, "hostname", {
       get() {
         return this[impl].hostname;
       },
@@ -1771,7 +1771,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL.prototype, "port", {
+    Object.defineProperty(URL2.prototype, "port", {
       get() {
         return this[impl].port;
       },
@@ -1782,7 +1782,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL.prototype, "pathname", {
+    Object.defineProperty(URL2.prototype, "pathname", {
       get() {
         return this[impl].pathname;
       },
@@ -1793,7 +1793,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL.prototype, "search", {
+    Object.defineProperty(URL2.prototype, "search", {
       get() {
         return this[impl].search;
       },
@@ -1804,7 +1804,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL.prototype, "hash", {
+    Object.defineProperty(URL2.prototype, "hash", {
       get() {
         return this[impl].hash;
       },
@@ -1820,7 +1820,7 @@ var require_URL = __commonJS({
         return !!obj && obj[impl] instanceof Impl.implementation;
       },
       create(constructorArgs, privateData) {
-        let obj = Object.create(URL.prototype);
+        let obj = Object.create(URL2.prototype);
         this.setup(obj, constructorArgs, privateData);
         return obj;
       },
@@ -1830,10 +1830,10 @@ var require_URL = __commonJS({
         obj[impl] = new Impl.implementation(constructorArgs, privateData);
         obj[impl][utils.wrapperSymbol] = obj;
       },
-      interface: URL,
+      interface: URL2,
       expose: {
-        Window: { URL },
-        Worker: { URL }
+        Window: { URL: URL2 },
+        Worker: { URL: URL2 }
       }
     };
   }
@@ -2680,12 +2680,12 @@ var require_lib2 = __commonJS({
       configurable: true
     });
     var INTERNALS$2 = /* @__PURE__ */ Symbol("Request internals");
-    var URL = Url.URL || whatwgUrl.URL;
+    var URL2 = Url.URL || whatwgUrl.URL;
     var parse_url = Url.parse;
     var format_url = Url.format;
     function parseURL(urlStr) {
       if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/.exec(urlStr)) {
-        urlStr = new URL(urlStr).toString();
+        urlStr = new URL2(urlStr).toString();
       }
       return parse_url(urlStr);
     }
@@ -5341,7 +5341,7 @@ var require_websocket = __commonJS({
     var tls = require("tls");
     var { randomBytes, createHash } = require("crypto");
     var { Readable } = require("stream");
-    var { URL } = require("url");
+    var { URL: URL2 } = require("url");
     var PerMessageDeflate = require_permessage_deflate();
     var Receiver = require_receiver();
     var Sender = require_sender();
@@ -5788,11 +5788,11 @@ var require_websocket = __commonJS({
         );
       }
       let parsedUrl;
-      if (address instanceof URL) {
+      if (address instanceof URL2) {
         parsedUrl = address;
         websocket._url = address.href;
       } else {
-        parsedUrl = new URL(address);
+        parsedUrl = new URL2(address);
         websocket._url = address;
       }
       const isUnixSocket = parsedUrl.protocol === "ws+unix:";
@@ -5898,7 +5898,7 @@ var require_websocket = __commonJS({
           req.abort();
           let addr;
           try {
-            addr = new URL(location, address);
+            addr = new URL2(location, address);
           } catch (err) {
             emitErrorAndClose(websocket, err);
             return;
@@ -7307,6 +7307,58 @@ async function probeBrandLogo(brand, domain) {
   return faviconTile(domain);
 }
 
+// src/activity/presenceButtons.ts
+var PUBLIC_GIT_HOSTS = /* @__PURE__ */ new Set([
+  "github.com",
+  "gitlab.com",
+  "codeberg.org",
+  "bitbucket.org"
+]);
+var DISCODE_REPO_URL = "https://github.com/UnnamedPeople-Chin/discode";
+function sanitizePublicRepoUrl(rawRemote) {
+  const trimmed = (rawRemote || "").trim();
+  if (!trimmed) return void 0;
+  let candidate = trimmed;
+  const scpMatch = /^(?:[^@]+@)?([a-zA-Z0-9.-]+):([^/].+)$/.exec(candidate);
+  if (scpMatch && !candidate.includes("://")) {
+    candidate = `https://${scpMatch[1]}/${scpMatch[2]}`;
+  } else if (candidate.startsWith("ssh://")) {
+    candidate = "https://" + candidate.slice("ssh://".length);
+  }
+  let parsed;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    return void 0;
+  }
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    return void 0;
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (!PUBLIC_GIT_HOSTS.has(host)) {
+    return void 0;
+  }
+  const cleanPath = parsed.pathname.replace(/\.git$/i, "").replace(/\/+$/, "");
+  const segments = cleanPath.split("/").filter(Boolean);
+  if (segments.length < 2) {
+    return void 0;
+  }
+  return `https://${host}/${segments.join("/")}`;
+}
+function buildPresenceButtons(opts) {
+  const buttons = [];
+  if (opts.showRepositoryButton) {
+    const repoUrl = sanitizePublicRepoUrl(opts.gitRemoteUrl);
+    if (repoUrl) {
+      buttons.push({ label: "View Repository", url: repoUrl });
+    }
+  }
+  if (opts.showDisCodeButton) {
+    buttons.push({ label: "Get DisCode", url: DISCODE_REPO_URL });
+  }
+  return buttons.length > 0 ? buttons.slice(0, 2) : void 0;
+}
+
 // src/activity/ActivityDetector.ts
 var DISCODE_OFFICIAL_ICON = "https://cdn.discordapp.com/app-icons/1565769356619554887/281d28bf86d74667d7721cc09711f77f.png";
 var VSCORD_CDN_BASE = "https://cdn.jsdelivr.net/gh/LeonardSSH/vscord@main/assets/icons";
@@ -7535,6 +7587,8 @@ var ActivityDetector = class {
   }
   rpcManager;
   configHandler;
+  static sanitizePublicRepoUrl = sanitizePublicRepoUrl;
+  static buildPresenceButtons = buildPresenceButtons;
   disposables = [];
   idleTimer = null;
   isIdle = false;
@@ -7658,15 +7712,24 @@ var ActivityDetector = class {
     const startTimestamp = this.resolveStartTimestamp();
     const appNameTemplate = this.configHandler.formatting.appName || "DisCode";
     const activityType = this.getActivityTypeNumber(this.configHandler.appearance.activityType);
+    const presenceButtons = buildPresenceButtons({
+      showDisCodeButton: this.configHandler.appearance.showDisCodeButton,
+      showRepositoryButton: this.configHandler.privacy.showRepositoryButton,
+      gitRemoteUrl: this.configHandler.privacy.showRepositoryButton ? this.getGitRemoteUrl() : void 0
+    });
     const dispatch = (payload) => {
-      this.currentPayload = payload;
+      const payloadWithButtons = {
+        ...payload,
+        buttons: presenceButtons
+      };
+      this.currentPayload = payloadWithButtons;
       if (forceSync) {
-        this.rpcManager.forceSendActivity(payload);
+        this.rpcManager.forceSendActivity(payloadWithButtons);
       } else {
-        this.rpcManager.updateActivity(payload);
+        this.rpcManager.updateActivity(payloadWithButtons);
       }
       this.onActivityChangeEmitter.fire({
-        payload,
+        payload: payloadWithButtons,
         previewData: this.getCurrentPreviewData()
       });
     };
@@ -8060,6 +8123,19 @@ var ActivityDetector = class {
       return "";
     }
   }
+  getGitRemoteUrl() {
+    try {
+      const gitExtension = vscode.extensions.getExtension("vscode.git")?.exports;
+      const gitApi = gitExtension?.getAPI?.(1);
+      const activeUri = vscode.window.activeTextEditor?.document?.uri ?? vscode.workspace.workspaceFolders?.[0]?.uri;
+      if (!gitApi || !activeUri) return "";
+      const repo = gitApi.getRepository(activeUri);
+      const remote = repo?.state?.remotes?.[0];
+      return remote?.fetchUrl || remote?.pushUrl || "";
+    } catch {
+      return "";
+    }
+  }
   getCurrentPayload() {
     return this.currentPayload || this.lastActiveFilePayload;
   }
@@ -8132,11 +8208,13 @@ var ConfigurationHandler = class {
       showWorkspaceName: config.get("privacy.showWorkspaceName", true),
       showGitBranch: config.get("privacy.showGitBranch", false),
       showDebugStatus: config.get("privacy.showDebugStatus", true),
+      showRepositoryButton: config.get("privacy.showRepositoryButton", false),
       blacklistedWorkspaces: config.get("privacy.blacklistedWorkspaces", [])
     };
     this._appearanceSettings = {
       largeImageStyle: config.get("appearance.largeImageStyle", "fileIcon"),
       showElapsedTime: config.get("appearance.showElapsedTime", true),
+      showDisCodeButton: config.get("appearance.showDisCodeButton", true),
       activityType: config.get("appearance.activityType", "playing"),
       appLogo: config.get("appearance.appLogo", "auto")
     };
@@ -8209,6 +8287,9 @@ var ConfigurationHandler = class {
     if (settings["appearance.showElapsedTime"] !== void 0) {
       this._appearanceSettings.showElapsedTime = Boolean(settings["appearance.showElapsedTime"]);
     }
+    if (settings["appearance.showDisCodeButton"] !== void 0) {
+      this._appearanceSettings.showDisCodeButton = Boolean(settings["appearance.showDisCodeButton"]);
+    }
     if (settings["appearance.activityType"] !== void 0) {
       this._appearanceSettings.activityType = settings["appearance.activityType"];
     }
@@ -8266,6 +8347,9 @@ var ConfigurationHandler = class {
     if (settings["privacy.showDebugStatus"] !== void 0) {
       this._privacySettings.showDebugStatus = Boolean(settings["privacy.showDebugStatus"]);
     }
+    if (settings["privacy.showRepositoryButton"] !== void 0) {
+      this._privacySettings.showRepositoryButton = Boolean(settings["privacy.showRepositoryButton"]);
+    }
     this.onDidChangeSettingsEmitter.fire();
   }
   async persistSettings(settings, target = vscode2.ConfigurationTarget.Global) {
@@ -8294,6 +8378,7 @@ var ConfigurationHandler = class {
       clientId: this._clientId,
       "appearance.largeImageStyle": this._appearanceSettings.largeImageStyle,
       "appearance.showElapsedTime": this._appearanceSettings.showElapsedTime,
+      "appearance.showDisCodeButton": this._appearanceSettings.showDisCodeButton,
       "appearance.activityType": this._appearanceSettings.activityType,
       "appearance.appLogo": this._appearanceSettings.appLogo,
       "timer.mode": this._timerSettings.mode,
@@ -8309,7 +8394,8 @@ var ConfigurationHandler = class {
       "privacy.showFileName": this._privacySettings.showFileName,
       "privacy.showWorkspaceName": this._privacySettings.showWorkspaceName,
       "privacy.showGitBranch": this._privacySettings.showGitBranch,
-      "privacy.showDebugStatus": this._privacySettings.showDebugStatus
+      "privacy.showDebugStatus": this._privacySettings.showDebugStatus,
+      "privacy.showRepositoryButton": this._privacySettings.showRepositoryButton
     };
   }
   dispose() {
@@ -10701,6 +10787,7 @@ var SettingsWebviewPanel = class _SettingsWebviewPanel {
               enabled: true,
               "appearance.largeImageStyle": "fileIcon",
               "appearance.showElapsedTime": true,
+              "appearance.showDisCodeButton": true,
               "appearance.activityType": "playing",
               "appearance.appLogo": "auto",
               "timer.mode": "session",
@@ -10714,7 +10801,8 @@ var SettingsWebviewPanel = class _SettingsWebviewPanel {
               "privacy.showFileName": true,
               "privacy.showWorkspaceName": true,
               "privacy.showGitBranch": false,
-              "privacy.showDebugStatus": true
+              "privacy.showDebugStatus": true,
+              "privacy.showRepositoryButton": false
             });
             break;
         }

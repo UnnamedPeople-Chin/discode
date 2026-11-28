@@ -3,6 +3,7 @@ import * as vscode from 'vscode';
 import { ConfigurationHandler } from '../config/ConfigurationHandler';
 import { ActivityPayload, DiscordRpcManager } from '../rpc/DiscordRpcManager';
 import { brandOf, faviconTile, findPreset, presetLogoUrl, probeBrandLogo } from '../presets';
+import { buildPresenceButtons, sanitizePublicRepoUrl } from './presenceButtons';
 
 interface FileIconInfo {
     iconKey: string;
@@ -101,6 +102,8 @@ export const KNOWN_CDN_ICONS: Set<string> = new Set([
 ]);
 
 export class ActivityDetector implements vscode.Disposable {
+    public static readonly sanitizePublicRepoUrl = sanitizePublicRepoUrl;
+    public static readonly buildPresenceButtons = buildPresenceButtons;
     private disposables: vscode.Disposable[] = [];
     private idleTimer: NodeJS.Timeout | null = null;
     private isIdle = false;
@@ -272,16 +275,25 @@ export class ActivityDetector implements vscode.Disposable {
         const startTimestamp = this.resolveStartTimestamp();
         const appNameTemplate = this.configHandler.formatting.appName || 'DisCode';
         const activityType = this.getActivityTypeNumber(this.configHandler.appearance.activityType);
+        const presenceButtons = buildPresenceButtons({
+            showDisCodeButton: this.configHandler.appearance.showDisCodeButton,
+            showRepositoryButton: this.configHandler.privacy.showRepositoryButton,
+            gitRemoteUrl: this.configHandler.privacy.showRepositoryButton ? this.getGitRemoteUrl() : undefined
+        });
 
         const dispatch = (payload: ActivityPayload) => {
-            this.currentPayload = payload;
+            const payloadWithButtons: ActivityPayload = {
+                ...payload,
+                buttons: presenceButtons
+            };
+            this.currentPayload = payloadWithButtons;
             if (forceSync) {
-                this.rpcManager.forceSendActivity(payload);
+                this.rpcManager.forceSendActivity(payloadWithButtons);
             } else {
-                this.rpcManager.updateActivity(payload);
+                this.rpcManager.updateActivity(payloadWithButtons);
             }
             this.onActivityChangeEmitter.fire({
-                payload,
+                payload: payloadWithButtons,
                 previewData: this.getCurrentPreviewData()
             });
         };
@@ -741,6 +753,21 @@ export class ActivityDetector implements vscode.Disposable {
             if (!gitApi || !activeUri) return '';
             const repo = gitApi.getRepository(activeUri);
             return repo?.state?.HEAD?.name || '';
+        } catch {
+            return '';
+        }
+    }
+
+    private getGitRemoteUrl(): string {
+        try {
+            const gitExtension = vscode.extensions.getExtension('vscode.git')?.exports;
+            const gitApi = gitExtension?.getAPI?.(1);
+            const activeUri = vscode.window.activeTextEditor?.document?.uri
+                ?? vscode.workspace.workspaceFolders?.[0]?.uri;
+            if (!gitApi || !activeUri) return '';
+            const repo = gitApi.getRepository(activeUri);
+            const remote = repo?.state?.remotes?.[0];
+            return remote?.fetchUrl || remote?.pushUrl || '';
         } catch {
             return '';
         }

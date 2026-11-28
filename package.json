@@ -1,7 +1,7 @@
 {
   "name": "unnamed-discord-rpc",
   "displayName": "DisCode: Rich Presence for Discord",
-  "description": "Supercharge your Discord status with dynamic file icons, custom elapsed timers, and an interactive live preview settings dashboard.",
+  "description": "Sub-second Discord Rich Presence for VS Code, Cursor, Antigravity, and Windsurf with 24+ AI coding agent presets, dynamic file icons, and live preview.",
   "version": "1.3.6",
   "pricing": "Free",
   "publisher": "UnnamedPeople",
@@ -23,8 +23,18 @@
     "discord",
     "discord-rpc",
     "rich-presence",
+    "claude-code",
+    "cursor",
+    "antigravity",
+    "windsurf",
+    "codex",
+    "gemini",
+    "copilot",
+    "vscodium",
+    "ai-agent",
+    "status",
     "activity",
-    "status"
+    "ipc"
   ],
   "engines": {
     "vscode": "^1.85.0"
@@ -113,6 +123,12 @@
           "default": true,
           "description": "Tampilkan timer durasi waktu (elapsed time) koding di Discord.",
           "scope": "resource"
+        },
+        "discordPresence.appearance.showDisCodeButton": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tampilkan tombol 'Get DisCode' pada kartu aktivitas Discord.",
+          "scope": "window"
         },
         "discordPresence.appearance.activityType": {
           "type": "string",
@@ -296,6 +312,12 @@
           "description": "Izinkan status debugging aktif ditampilkan di Discord.",
           "scope": "window"
         },
+        "discordPresence.privacy.showRepositoryButton": {
+          "type": "boolean",
+          "default": false,
+          "description": "Tampilkan tombol 'View Repository' jika workspace memiliki remote Git publik (GitHub/GitLab/Codeberg/Bitbucket).",
+          "scope": "resource"
+        },
         "discordPresence.privacy.blacklistedWorkspaces": {
           "type": "array",
           "items": {
@@ -313,6 +335,7 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "package": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "package:vsix": "npx @vscode/vsce package --out discode.vsix",
     "test": "npm run compile && node out/test/self-check.js"
   },
   "dependencies": {

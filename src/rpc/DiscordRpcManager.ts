@@ -5,6 +5,7 @@ import type * as vscode from 'vscode';
 export interface ActivityPayload extends Presence {
     name?: string;
     type?: number;
+    buttons?: Array<{ label: string; url: string }>;
 }
 
 /**

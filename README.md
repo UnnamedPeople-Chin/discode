@@ -2,9 +2,9 @@
 
   <img src="assets/icon.png" alt="DisCode Logo" width="128" style="border-radius: 24px;" />
 
-  # DisCode — Discord Rich Presence for VS Code
+  # DisCode: Discord Rich Presence for VS Code & AI IDEs
 
-  **Next-generation, sub-second Discord Rich Presence engine for Visual Studio Code with an interactive live-preview dashboard, 24+ AI coding agent presets, and a universal 3,500+ brand logo resolver.**
+  **Sub-second Discord Rich Presence engine for Visual Studio Code, Cursor, Antigravity, and Windsurf with an interactive live-preview dashboard, 24+ AI coding agent presets, and a 3,500+ brand logo resolver.**
 
   <p align="center">
     <a href="https://github.com/UnnamedPeople-Chin/discode/releases">
@@ -61,7 +61,7 @@ https://github.com/user-attachments/assets/c795d6a3-fb20-4244-99bf-5fc1df327d2b
 
 Legacy Discord Rich Presence extensions for VS Code force developers to edit raw `settings.json` files blindly, suffer from stale IPC socket freezes when Discord restarts, and lock users into a single hardcoded application identity. Furthermore, with the rise of modern AI coding agents (**Claude Code**, **Cursor**, **Antigravity**, **Windsurf**, **Codex**, **Gemini CLI**), developers lacked a native way to showcase their true AI-assisted workflow with authentic, dark-padded brand iconography on Discord.
 
-**DisCode** solves these challenges by combining a **non-blocking, sub-second Local IPC Socket Engine** with a **Cyber-Ronin Visual Settings & Live Preview Dashboard** directly inside VS Code (`Ctrl + Alt + Shift + D`). Every change to activity verbs (`Playing`, `Listening to`, `Watching`, `Competing in`), dynamic workspace tokens, elapsed timer offsets, or custom application titles is rendered in real time on an authentic Discord profile card simulator and pushed to the local Discord client in under 250ms—with **zero external telemetry** and **zero editor lag**.
+**DisCode** solves these challenges by combining a **non-blocking, sub-second Local IPC Socket Engine** with a **Cyber-Ronin Visual Settings & Live Preview Dashboard** directly inside VS Code (`Ctrl + Alt + Shift + D`). Every change to activity verbs (`Playing`, `Listening to`, `Watching`, `Competing in`), dynamic workspace tokens, elapsed timer offsets, or custom application titles is rendered in real time on an authentic Discord profile card simulator and pushed to the local Discord client in under 250ms, with **zero external telemetry** and **zero editor lag**.
 
 ---
 
@@ -72,24 +72,24 @@ Legacy Discord Rich Presence extensions for VS Code force developers to edit raw
     <td width="50%" align="center">
       <img src="assets/screenshots/dashboard-preview.png" alt="Activity Format & Coding Agent Presets" width="100%" style="border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);" />
       <br />
-      <em><b>1. Activity Format & AI Agent Presets</b> — Customize activity verbs, pick from 24+ AI coding agents (e.g. Claude Code), inject dynamic tokens with one click, and inspect the live Discord card preview.</em>
+      <em><b>1. Activity Format & AI Agent Presets</b>: Customize activity verbs, pick from 24+ AI coding agents (e.g. Claude Code), inject dynamic tokens with one click, and inspect the live Discord card preview.</em>
     </td>
     <td width="50%" align="center">
       <img src="assets/screenshots/tokens-preview.png" alt="Elapsed Timers & Manual Offset Engine" width="100%" style="border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);" />
       <br />
-      <em><b>2. Elapsed Timers & Manual Offset Engine</b> — Switch between Session, File, or Manual duration tracking, inject custom hour/minute offsets (+1h, +2h, +3.5h), and sync to Discord instantly.</em>
+      <em><b>2. Elapsed Timers & Manual Offset Engine</b>: Switch between Session, File, or Manual duration tracking, inject custom hour/minute offsets (+1h, +2h, +3.5h), and sync to Discord instantly.</em>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="assets/screenshots/vscode-editor-view.png" alt="Visual Appearance & Badge Logo Resolver" width="100%" style="border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);" />
       <br />
-      <em><b>3. Appearance & Icons Configuration</b> — Configure primary/secondary image styles, automatic application badge matching, and toggle live elapsed timestamps.</em>
+      <em><b>3. Appearance & Icons Configuration</b>: Configure primary/secondary image styles, automatic application badge matching, and toggle live elapsed timestamps.</em>
     </td>
     <td width="50%" align="center">
       <img src="assets/screenshots/discord-profile-card.png" alt="Authentic Discord Rich Presence Output" width="72%" style="border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);" />
       <br />
-      <em><b>4. Live Discord Profile Presence</b> — Real-time output on the Discord desktop client featuring the official Claude Code ("Clawd") pixel mascot on a dark-padded app tile.</em>
+      <em><b>4. Live Discord Profile Presence</b>: Real-time output on the Discord desktop client featuring the official Claude Code ("Clawd") pixel mascot on a dark-padded app tile.</em>
     </td>
   </tr>
 </table>
@@ -209,11 +209,12 @@ vscode-discord-rpc/
 - **Discord Desktop App** running locally on Windows, macOS, or Linux with **Activity Privacy -> Share your detected activity with others** enabled.
 - **Node.js** `v18+` and **npm** (only required if building from source).
 
-### Option A: Install from VSIX Release (Quickest)
-1. Download the latest `unnamed-discord-rpc-1.3.6.vsix` package from the [Releases](https://github.com/UnnamedPeople-Chin/discode/releases) page (or build it locally).
-2. Open VS Code, press `Ctrl + Shift + P` (`Cmd + Shift + P` on macOS), and run **`Extensions: Install from VSIX...`**.
-3. Select the downloaded `.vsix` file and reload the window when prompted.
-4. Press **`Ctrl + Alt + Shift + D`** to launch the DisCode Settings & Live Preview dashboard!
+### Option A: Install from Marketplace, Open VSX, or VSIX Release
+- **VS Code**: Search `DisCode: Rich Presence for Discord` in the Extensions panel (`Ctrl + Shift + X`).
+- **Cursor / Antigravity / Windsurf / VSCodium**: Search `DisCode` on **Open VSX Registry** (`open-vsx.org`), or download `discode.vsix` from [GitHub Releases](https://github.com/UnnamedPeople-Chin/discode/releases).
+1. If installing manually from `.vsix`, press `Ctrl + Shift + P` (`Cmd + Shift + P` on macOS) and run **`Extensions: Install from VSIX...`**.
+2. Select the `.vsix` package and reload the window when prompted.
+3. Press **`Ctrl + Alt + Shift + D`** to launch the DisCode Settings & Live Preview dashboard.
 
 ### Option B: Local Development & Build from Source
 

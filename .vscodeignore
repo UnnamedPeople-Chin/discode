@@ -17,4 +17,7 @@ out/activity/**
 out/config/**
 out/rpc/**
 out/ui/**
+out/presets.js
+src/**
+**/*.map
 node_modules/**

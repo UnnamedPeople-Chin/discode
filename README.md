@@ -8,7 +8,7 @@
 
   <p align="center">
     <a href="https://github.com/UnnamedPeople-Chin/discode/releases">
-      <img src="https://img.shields.io/badge/Release-v1.3.6-ff2a4b?style=for-the-badge&logo=github&logoColor=white" alt="Release v1.3.6" />
+      <img src="https://img.shields.io/badge/Release-v1.3.8-ff2a4b?style=for-the-badge&logo=github&logoColor=white" alt="Release v1.3.8" />
     </a>
     <a href="https://code.visualstudio.com/">
       <img src="https://img.shields.io/badge/VS%20Code-%5E1.85.0-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="VS Code ^1.85.0" />
@@ -237,7 +237,7 @@ npm run package
 npx @vscode/vsce package
 
 # 6. Install the built VSIX directly into your local VS Code instance
-code --install-extension unnamed-discord-rpc-1.3.6.vsix --force
+code --install-extension discode-1.3.8.vsix --force
 ```
 
 ---
@@ -251,7 +251,7 @@ code --install-extension unnamed-discord-rpc-1.3.6.vsix --force
 ### Acknowledgments
 - **[LobeHub Icons](https://github.com/lobehub/lobe-icons)** for crisp AI & LLM agent emblems (*Claude Code*, *Cursor*, *Claude*, *DeepSeek*, *Windsurf*, *Qwen*).
 - **[Iconify](https://iconify.design/) & [Devicon](https://devicon.dev/)** for comprehensive vector brand and programming language iconography.
-- **[wsrv.nl](https://images.weserv.nl/)** for on-the-fly image proxying and dark-canvas (`#181a1f`) padding composition.
+- **[wsrv.nl](https://github.com/weserv/images)** for on-the-fly image proxying and dark-canvas (`#181a1f`) padding composition.
 
 ---
 

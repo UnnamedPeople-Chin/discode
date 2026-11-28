@@ -2,6 +2,15 @@
 
 All notable changes to the "DisCode - Visual Discord Rich Presence" extension will be documented in this file.
 
+## [1.3.8] - 2026-11-29
+
+### Added
+- Optional Discord Rich Presence action buttons (`Get DisCode` and `View Repository` for public Git remotes) with privacy toggles.
+- Automated Open VSX and VS Code Marketplace release workflow.
+
+### Changed
+- Excluded TypeScript sources and sourcemaps from packaged VSIX archive to reduce extension download size.
+
 ## [1.3.6] - 2026-11-09
 
 ### Added

@@ -1,8 +1,8 @@
 {
   "name": "unnamed-discord-rpc",
   "displayName": "DisCode: Rich Presence for Discord",
-  "description": "Sub-second Discord Rich Presence for VS Code, Cursor, Antigravity, and Windsurf with 24+ AI coding agent presets, dynamic file icons, and live preview.",
-  "version": "1.3.7",
+  "description": "Real-time Discord Rich Presence with dynamic file icons, session timers, privacy controls, and a live preview panel.",
+  "version": "1.3.8",
   "pricing": "Free",
   "publisher": "UnnamedPeople",
   "author": {
@@ -23,18 +23,12 @@
     "discord",
     "discord-rpc",
     "rich-presence",
-    "claude-code",
-    "cursor",
-    "antigravity",
-    "windsurf",
-    "codex",
-    "gemini",
-    "copilot",
-    "vscodium",
-    "ai-agent",
+    "presence",
     "status",
     "activity",
-    "ipc"
+    "timer",
+    "ipc",
+    "workspace"
   ],
   "engines": {
     "vscode": "^1.85.0"

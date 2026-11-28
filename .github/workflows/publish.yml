@@ -10,26 +10,33 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - run: npm ci
       - run: npm test
       - name: Package VSIX
-        run: npx @vscode/vsce@latest package --out discode.vsix
-      - name: Attach VSIX to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: discode.vsix
-      - name: Publish to VS Code Marketplace
-        run: npx @vscode/vsce@latest publish --oidc
-      - name: Publish to Open VSX Registry (Cursor, Windsurf, Antigravity, VSCodium)
-        if: env.OVSX_PAT != ''
+        run: npx @vscode/vsce@latest package --no-git-tag-version --out discode.vsix
+      - name: Publish to Open VSX Registry (Cursor, Antigravity, Windsurf, VSCodium)
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx ovsx@latest publish discode.vsix -p "$OVSX_PAT"
+        run: |
+          if [ -z "$OVSX_PAT" ]; then
+            echo "OVSX_PAT secret not set; skipping Open VSX publish."
+            exit 0
+          fi
+          npx ovsx@latest create-namespace UnnamedPeople -p "$OVSX_PAT" || true
+          npx ovsx@latest publish discode.vsix -p "$OVSX_PAT"
+      - name: Publish to VS Code Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -z "$VSCE_PAT" ]; then
+            echo "VSCE_PAT secret not set; skipping VS Code Marketplace publish."
+            exit 0
+          fi
+          npx @vscode/vsce@latest publish --packagePath discode.vsix -p "$VSCE_PAT"
